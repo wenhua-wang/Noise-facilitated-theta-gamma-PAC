@@ -22,46 +22,6 @@ The code includes open-loop and phase-specific closed-loop stimulation, stochast
 | `ModIndex_v2.m` | MI calculation from extracted phase and amplitude signals for comodulogram analysis. |
 | `eegfilt.m` | Band-pass filtering function from EEGLAB. |
 
-## Requirements
-
-- MATLAB
-- Signal Processing Toolbox
-- Symbolic Math Toolbox
-
-The PAC analysis functions and `eegfilt.m` are included in the repository. Depending on the version of `eegfilt.m`, additional EEGLAB dependencies may be required. Ensure that all required functions are accessible on the MATLAB search path.
-
-## Usage
-
-Download the repository, open MATLAB, and set the current folder to the directory containing the source files.
-
-### Open-loop stimulation
-
-Run the following script:
-
-```matlab
-main_open
-```
-
-Adjust the sinusoidal amplitude and frequency, GCN intensity, and GCN correlation-rate parameter in the main script to investigate different stimulation conditions:
-
-| Condition | Sinusoidal amplitude | GCN intensity |
-| --- | --- | --- |
-| No external stimulation | 0 | 0 |
-| Sinusoidal stimulation alone | Nonzero | 0 |
-| HDSF | Nonzero | Nonzero |
-
-The background stochastic drive is distinct from the additional GCN component of HDSF and remains present in the absence of external stimulation.
-
-### Closed-loop stimulation
-
-Run the following script:
-
-```matlab
-main_closed
-```
-
-The closed-loop model is intended for investigating phase-specific stimulation triggered by detected theta peaks or troughs. Refer to `main_closed.m` and `HIPP_closed.m` for the stimulation parameters and the implementation of the triggering procedure.
-
 ## Simulation and PAC analysis
 
 The simulations reported in the associated manuscript use a numerical integration time step of 0.1 ms (sampling frequency: 10 kHz). Full-length simulations and comodulogram calculations may require substantial memory and computation time.
@@ -75,10 +35,6 @@ Because the model contains stochastic inputs, individual simulation results may 
 The experimental hippocampal local field potential (LFP) recordings used for comparison in the associated manuscript are publicly available from the Dryad Digital Repository: [https://doi.org/10.5061/dryad.12t21](https://doi.org/10.5061/dryad.12t21).
 
 The experimental recordings are not included in this repository. The provided source files focus on model simulations and PAC analysis.
-
-## Attribution
-
-The modulation index calculation is based on the method of Tort et al. (2010). The `eegfilt` function is from EEGLAB (Delorme and Makeig, 2004). Original author notices and applicable third-party license terms should be retained.
 
 ## Citation
 
